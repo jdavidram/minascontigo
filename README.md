@@ -8,6 +8,10 @@ Aquí encontraras notas detalladas, ejercicios resueltos y conceptos clave de la
 
 Las matemáticas en ingeniería pueden ser un reto. A menudo, los libros de texto son densos y las notas de clase están incompletas. Este proyecto busca ser el *"repositorio definitivo"* donde los conceptos se expliquen de forma clara, visual y precisa.
 
+## Notas incluidas
+
+* [Google Workspace](./google-workspace/README.md#-taller-práctico-de-dashboards-con-google-workspace)
+
 ## Proximamente
 
 * Cálculo integral
