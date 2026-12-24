@@ -87,4 +87,102 @@ Para que Google Sheets y Locker Studio entiendan tus datos:
 
 ## Módulo 2: Fórmulas avanzadas y SQL básico
 
+**Objetivo:** Automatizar el cruce y consolidación de información, dominar fórmulas y utilizar el lenguaje SQL dentro de Google sheets para preparar tablas analíticas.
+
+### Funciones de búsqueda y limpieza
+
+#### Busqueda y limpieza
+
+* `BUSCARX` (`XLOOKUP`): Reemplazo moderno de `BUSCARV`. Permite buscar hacia la izquierda o derecha y definir un mensaje si no encuentra el dato.
+
+```excel-formula
+=BUSCARX(valor buscado, rango de busqueda, rango de resultado, "No encontrado")
+```
+
+* `=ESPACIOS(celda)` (`=TRIM(celda)`): Elimina espacios extra al inicio, final o duplicados
+
+* `=MAYUSC(celda)` / `=MINUSC(celda)` / `=NOMPROPIO(celda)`: Estandariza mayúsculas y minúsculas
+
+#### El poder de `ARRAYFORMULA`
+
+Cuando llegan respuestas desde Google Forms, las fórmulas normales no se arrastran solas a las filas nuevas. `ARRAYFORMULA` aplica una fórmula a toda una columna automaticamente.
+
+* **Ejemplo:** Calcular el IVA (19%) de toda la columna H desde la fila 2
+
+```excel-formula
+=ARRAYFORMULA(IF(H2="","",H2*0.19))
+```
+
+### Introducción a SQL en Google sheets: La función `QUERY`
+
+La función `QUERY` es la herramienta más potente de Google Sheets. Permite filtrar, agrupar, ordenar y calcular datos usando *Google Visualization API QUERY LANGUAGE* (muy similar a SQL).
+
+#### Sintaxis general
+
+```excel-formula
+=QUERY(datos,consulta SQL,[Encabezados])
+```
+
+* **datos:** El rango de celdas (ej: *'Respuestas de formulario 1'!A1:F*)
+* **consulta:** La instrucción escrita entre comillas dobles *" "*.
+* **encabezados:** Número de filas de encabezado (usualmente *1*).
+
+#### Cláusulas principales (en orden estricto de escritura)
+
+1. `SELECT`: Elige qué columnas mostrar (`*` muestra todas). Las columnas se nombran por su letra (`A, B, C`) o como (`Col1, Col2, Col3`) si los datos vienen de otra fórmula.
+
+2. `WHERE`: Filtra filas según condiciones (`=`, `>`, `<`, `contains`, `and`, `or`). **Nota**: Los textos van entre comillas simples *'Texto'*.
+
+3. `GROUP BY`: Agrupa resultados para usar funciones como `SUM()`, `COUNT()`, `AVG()`, `MAX()`, `MIN()`.
+
+4. `ORDER BY`: Ordena resultados (`ASC` ascendente, `DESC` descendente).
+
+5. `LIMIT`: Limita la cantidad de filas devueltas (ideal para hacer un "Top 5")
+
+6. `LABEL`: Renombra los encabezados de la tabla resultante.
+
+#### Ejemplos prácticos de `QUERY`
+
+* **Filtrar y ordenar:** Mostrar fecha (B), asesor (C) y monto (E) de ventas mayores a $ 100.000, ordenadas de mayor a menor.
+
+```excel-formula
+=QUERY(A1:F; "
+SELECT B, C, E
+WHERE E > 100000
+ORDER BY E DESC
+"; 1)
+```
+
+* **Agrupar y resumir (Tablas dinámicas):** Total vendido y número de ventas por cada asesor.
+
+```excel-formula
+=QUERY(A1:F; "
+SELECT C, SUM(E), COUNT(E)
+WHERE C IS NOT NULL
+GROUP BY C
+ORDER BY SUM(E) DESC
+LABEL SUM(E) 'Total Ventas', COUNT(E) 'Cantidad'
+"; 1)
+```
+
+* **Filtrar por texto parcial**
+
+```excel-formula
+=QUERY(A1:F; "
+SELECT *
+WHERE D contains 'Soporte'
+"; 1)
+```
+
+### 🛠️ Práctica del Módulo 2
+
+1. Crear una pestaña *"Catalogo"* con el nombre de cada asesor y su meta mensual o zona asignada.
+
+2. En la pestaña de datos limpios, usar `ARRAYFORMULA` y `BUSCARX` para traer automáticamente la zona de cada asesor.
+
+3. Crea una pestaña *"Tabla_Maestra_BI"* y construir 2 consultas con `QUERY`:
+
+   * Una tabla resumen con las ventas totales y promedio por categoría.
+   * Un top 3 de las ventas más altas registradas.
+
 ## Módulo 3: Reportes profesionales y visualización
