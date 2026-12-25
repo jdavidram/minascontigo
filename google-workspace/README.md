@@ -186,3 +186,92 @@ WHERE D contains 'Soporte'
    * Un top 3 de las ventas más altas registradas.
 
 ## Módulo 3: Reportes profesionales y visualización
+
+**Objetivo:** Aprender a utilizar el gráfico adecuado según la naturaleza del dato, estructurar visualmente un tablero ejecutivo y construir un dashboard interactivo en Looker Studio.
+
+### Arquitectura de un dashboard: ¿Qué gráfico usar según el dato?
+
+Un buen dashboard responde preguntas de negocio en menos de 20 segundos. Antes de abrir Locker Studio, define qué quieres comunicar:
+
+| Tipo de análisis / dato      | ¿Qué quieres mostrar?                                   | Gráfico recomendado                                                            | ¿Qué evitar?                                   |
+| ---------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Indicador clave único        | Un número total, porcentaje o variación vs meta         | Tarjeta de resultados (Scorecard)                                              | Gráficos circulares para un solo dato          |
+| Evolución en el tiempo       | Tendencias diarias, semanales o mensuales               | Gráfico de líneas o áreas                                                      | Gráficos de torta para series de tiempo        |
+| Comparación entre categorías | Ranking de asesores productos o sedes                   | Gráfico de barras horizontales (si hay muchas categorías) o verticales         | Barras 3D o con demasiados colores sin sentido |
+| Composición / proporción     | Participación de cada parte sobre un 100%               | Gráfico circular (Torta) o de anillo (máximo 4-5 categorias) o barras apiladas | Tortas con 10 o más segmentos ilegibles        |
+| Detalle granular             | Registros específicos, facturas o listas de seguimiento | Tabla con barras o mapas de calor                                              | Tablas gigantes sin filtros                    |
+
+#### Reglas de diseño visual (Layout)
+
+* **Lectura en "Z" o en "F":** Coloca los KPIs (tarjetas de resumen) en la parte superior, los gráficos de tendencia y comparación en el centro y las tablas de detalle en la parte inferior.
+
+* **Regla de los 3 colores:** Usa 1 color principal (marca), 1 color de acento (para resaltar lo importante) y tonos neutros (grises/blancos) para el resto.
+
+* **Menos es más:** Si un gráfico no ayuda a tomar una decisión, eliminalo.
+
+### Funcionamiento de Locker Studio
+
+1. Conexión a fuentes de datos
+
+   * Ingresar a lookerstudio.google.com
+
+   * Crear -> Informe -> Seleccionar conector **Hojas de cálculo de Google**
+
+   * Seleccionar el archivo y la pestaña limpia (ej: *"Database"*)
+
+> [!IMPORTANT]
+> Verificar que los tipos de campo estén bien detectados (*Fecha* como fecha, *Monto* como número o moneda, *Ciudad* como categoría o geográfico)
+
+2. Dimensiones vs métricas
+
+   * **Dimensiones (verde):** Son las categorias o atributos por los cuales agrupas los datos (ej: Fecha, Asesor, Categoria, Estado).
+
+   * **Métricas (azul):** Son los valores numéricos que se miden o calculan (ej: Suma de monto, recuento de registros, promedio).
+
+3. **Campos calculados:** Permiten crear fórmulas dentro de Looker Studio sin tocar Google Sheets.
+
+   * Ir a Recurso -> Gestionar las fuentes de datos añadidas -> Editar -> Añadir un campo.
+
+   * **Ej: (Ticket promedio):** 'SUM(Monto) / COUNT(ID_venta)'
+
+4. Interactividad para el usuario final
+
+   * **Control de filtro por periodo:** Permite al usuario elegir rangos de fechas (Ej: "Este mes", "Últimos 30 días").
+
+   * **Listas desplegables (controles):** Permiten filtrar todo el dashboard por Asesor, Sede o Categoría.
+
+   * **Filtros cruzados:** Activar la opción *Aplicar filtro cruzado* en los gráficos para que al hacer click en una barra, todo el tablero se filtre automáticamente.
+
+5. Publicación y actualización
+
+   * **Frecuencia de actualización:** Por defecto, Looker Studio actualiza los datos de Google Sheets cada 15 minutos, pero se puede forzar con el botón *Actualizar datos* ($\circlearrowright$).
+
+   * **Compartir:** Configurar permisos de visualización mediante enlace o programar en envío automático por correo electrónico en formato PDF (Programar entrega).
+
+### 🛠️ Proyecto final del taller
+
+Conectar la hoja trabajada en los modulos 1 y 2 a **Looker Studio** y construir un dashboard de 1 página que incluya:
+
+1. **Encabezado:** Título del tablero, logotipo o ícono, control de filtro por *Fecha* y filtro desplegable por *Categoría*.
+
+2. **Fila superior (KPIs):** 3 tarjetas de resultados (Total ventas, Cantidad de operaciones, Ticket promedio).
+
+3. **Fila central (Análisis visual):**
+
+   * Un gráfico de líneas mostrando la evolución de ventas por fecha.
+
+   * Un gráfico de barras horizontales comparando el rendimiento por Asesor.
+
+4. **Fila inferior (Detalle):** Una tabla interactiva con los registros filtrables y formato condicional en la columna de monto.
+
+## ✅ Checklist de verificación antes de entregar un dashboard
+
+* [ ] ¿Los datos de origen provienen de una pestaña limpia y sin celdas combinadas?
+
+* [ ] ¿Todas las fechas y números tienen el formato correcto en Looker Studio?
+
+* [ ] ¿Los títulos de cada gráfico explican claramente qué se está viendo?
+
+* [ ] ¿Los filtros de fecha y categoría afectan correctamente a todos los gráficos?
+
+* [ ] ¿El tablero se entiende sin necesidad de que alguien lo explique verbalmente?
